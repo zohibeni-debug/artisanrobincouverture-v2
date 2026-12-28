@@ -408,6 +408,7 @@ def footer(cls=""):
         <p>{ICONS['pin']}<span>{esc(B['name'])}<br>{esc(B['street'])}, {B['postcode']} {B['city']}</span></p>
       </address>
       {rating('rating rating-light')}
+      <a class="badge-annuaire" href="https://couvreurautourdemoi.fr/professionnel/couvreur-a-thorigny-sur-marne-thorigny-sur-marne" target="_blank" rel="noopener" title="Artisan Robin, couvreur à Thorigny-sur-Marne, sur couvreurautourdemoi.fr"><img src="https://couvreurautourdemoi.fr/badge-artisan.svg?style=clair" alt="Artisan référencé sur couvreurautourdemoi.fr" width="240" height="58" loading="lazy" decoding="async"></a>
     </div>
     <nav class="ft-nav" aria-label="Nos prestations"><h2>Couverture</h2><ul>{svc}</ul></nav>
     <nav class="ft-nav" aria-label="Communes"><h2>Communes</h2><ul>{zon}<li><a href="/zones">Toutes les communes</a></li></ul></nav>
@@ -1274,7 +1275,7 @@ def tech_files():
     red.append("/fr / 301")
     red.append("/fr/* /:splat 301")
     write("/_redirects", "\n".join(red) + "\n")
-    csp = ("default-src 'self'; script-src 'self' '" + EARLY_JS_HASH + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+    csp = ("default-src 'self'; script-src 'self' '" + EARLY_JS_HASH + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://couvreurautourdemoi.fr; "
            "font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'")
     write("/_headers", f"""/*
   X-Content-Type-Options: nosniff

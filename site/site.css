@@ -560,3 +560,9 @@ input[type=range]{padding:0;accent-color:var(--red);border:0}
   .reel-in{animation:none}
 }
 @media print{.topbar,.hd,.callbar,.sec-devis,.ft,.lb{display:none}}
+
+/* Badge de l'annuaire couvreurautourdemoi.fr (pied de page) */
+.badge-annuaire { display: inline-block; margin-top: 1.2rem; border-radius: 8px; transition: transform .2s ease; }
+.ft .badge-annuaire img { display: block; border: 0; width: 240px; max-width: 100%; height: auto; margin: 0; }
+.ft a.badge-annuaire:hover { transform: translateY(-2px); text-decoration: none; }
+.badge-annuaire:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
