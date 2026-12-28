@@ -378,7 +378,7 @@ def header(current):
         </details></li>
         {link('/realisations', 'Réalisations', 'realisations')}
         {link('/tarifs', 'Tarifs', 'tarifs')}
-        {link('/zones', 'Zones', 'zones')}
+        {link('/zones', 'Communes', 'zones')}
         {link('/blog', 'Conseils', 'blog')}
         {link('/a-propos', 'À propos', 'a-propos')}
         {link('/contact', 'Contact', 'contact')}
@@ -425,6 +425,10 @@ def footer(cls=""):
 <div class="lb" data-lightbox hidden><button class="lb-x" type="button" aria-label="Fermer">{ICONS['close']}</button><button class="lb-p" type="button" aria-label="Photo précédente">{ICONS['arrow']}</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-n" type="button" aria-label="Photo suivante">{ICONS['arrow']}</button></div>"""
 
 
+def osm_map(fallback, mode="grand", on="", cls="", title="Carte des communes où nous intervenons autour de Thorigny-sur-Marne"):
+    return f'<div class="osm {cls}" data-mode="{mode}" data-on="{on}" role="region" aria-label="{esc(title)}">{fallback}</div>'
+
+
 def page(path, title, desc, body, crumbs=None, schema=None, current=None, robots="index,follow", priority="0.6", cls="", og_image=None, extra_head=""):
     canonical = URL + path
     crumbs_html = ""
@@ -439,6 +443,11 @@ def page(path, title, desc, body, crumbs=None, schema=None, current=None, robots
     schemas += schema or []
     ld = "".join(jsonld(s) for s in schemas)
     og = og_image or URL + "/assets/og-image.jpg"
+    if 'class="osm' in body:
+        extra_head += f'\n<link rel="stylesheet" href="{ASSETS["leaflet_css"]}">'
+        map_js = f'\n<script src="{ASSETS["leaflet_js"]}" defer></script>\n<script src="{ASSETS["carte"]}" defer></script>'
+    else:
+        map_js = ""
     doc = f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -467,7 +476,7 @@ def page(path, title, desc, body, crumbs=None, schema=None, current=None, robots
 <link rel="preload" href="{ASSETS['font_b']}" as="font" type="font/woff2" crossorigin>{extra_head}
 <link rel="stylesheet" href="{ASSETS['css']}">
 <script>{EARLY_JS}</script>
-<script src="{ASSETS['js']}" defer></script>
+<script src="{ASSETS['js']}" defer></script>{map_js}
 {ld}
 </head>
 <body class="{cls}">
@@ -710,9 +719,9 @@ def build_home():
 <h2 id="zones-t">{len(ZONES)} communes autour de Thorigny-sur-Marne</h2>
 <p>De Dampmart et Lagny-sur-Marne, à deux kilomètres, jusqu'à Chelles, Claye-Souilly, Bussy-Saint-Georges et le Val d'Europe : la vallée de la Marne, Marne-la-Vallée et les villages briards.</p>
 {zones_groups()}
-<p><a class="more" href="/zones">Toutes les zones d'intervention</a></p>
+<p><a class="more" href="/zones">Toutes les communes où nous intervenons</a></p>
 </div>
-<div class="zones-map">{art.zone_map(cls="map", links=True, title="Carte des communes où nous intervenons autour de Thorigny-sur-Marne")}</div>
+<div class="zones-map">{osm_map(art.zone_map(cls="map", links=True, title="Carte des communes où nous intervenons autour de Thorigny-sur-Marne"))}</div>
 </div></section>
 <section class="sec" aria-labelledby="avis-t"><div class="wrap">
 <div class="sec-head sec-head-row"><div>{STRIPES}<h2 id="avis-t">Ce que disent nos clients</h2><p>{B['google_rating']}/5 sur Google, {B['google_count']} avis. Quelques extraits :</p></div><a class="more" href="/temoignages">Tous les avis</a></div>
@@ -870,14 +879,14 @@ def build_zone(c):
 {risk}
 </article>
 <div class="aside-col">{aside_card(head=f"Devis gratuit {a}")}
-<figure class="mini-map">{art.zone_map(current=c, cls="map map-mini", links=False, title=f"Position {de} par rapport à Thorigny-sur-Marne")}<figcaption>{E(name)} et Thorigny-sur-Marne, cercles à 5 et 10 km</figcaption></figure></div>
+<figure class="mini-map">{osm_map(art.zone_map(current=c, cls="map map-mini", links=False, title=f"Position {de} par rapport à Thorigny-sur-Marne"), mode="ville", on=c["slug"], cls="osm-mini", title=f"Carte : {name} parmi les communes où nous intervenons")}<figcaption>{E(name)} parmi les communes où nous intervenons autour de Thorigny-sur-Marne</figcaption></figure></div>
 </div>
 {faq_html(faq)}
 <section class="sec sec-mist sec-near" aria-labelledby="near-t"><div class="wrap">
 <h2 id="near-t">Couvreur près {E(de)}</h2>
 <p>Autour {E(de)}, nous intervenons aussi {E(CM.a_(nn[0]))}, {E(CM.a_(nn[1]))} et {E(CM.a_(nn[2]))}. Les communes les plus proches :</p>
 {commune_chips(neigh)}
-<p><a class="more" href="/zones">Toutes les communes de notre zone</a></p>
+<p><a class="more" href="/zones">Toutes les communes où nous intervenons</a></p>
 </div></section>
 {form_section(commune=name)}
 """
@@ -891,7 +900,7 @@ def build_zone(c):
         desc = f"Couvreur {a} ({cp}) : réfection, réparation, fuite, gouttières, démoussage. Urgences 7 j/7, devis gratuit sous 24 h."
     area = {"@type": "City", "name": name, "address": {"@type": "PostalAddress", "postalCode": cp, "addressLocality": name, "addressCountry": "FR"}}
     sch = [service_schema(f"Couvreur {a}", desc, path, [prof["example"][1]], area), faq_schema(faq)]
-    page(path, title, desc, body, crumbs=[("Zones d'intervention", "/zones"), (name, path)], schema=sch, priority="0.7", cls="p-zone")
+    page(path, title, desc, body, crumbs=[("Les communes où nous intervenons", "/zones"), (name, path)], schema=sch, priority="0.7", cls="p-zone")
 
 
 def prof_tags(group):
@@ -905,18 +914,18 @@ def prof_tags(group):
 def build_zones():
     body = f"""
 <section class="ph ph-plain"><div class="wrap ph-grid ph-zones">
-<div class="ph-txt"><p class="kicker">{STRIPES}Zones d'intervention</p>
+<div class="ph-txt"><p class="kicker">{STRIPES}Les communes où nous intervenons</p>
 <h1>Couvreur à Thorigny-sur-Marne et dans {len(ZONES)} communes autour</h1>
 <p class="lead">Notre secteur couvre un rayon d'environ 15 km autour de Thorigny-sur-Marne : la vallée de la Marne de Chelles à Esbly, Marne-la-Vallée et le Val d'Europe, les villages de la Gondoire et de la Brie, et la Plaine de France jusqu'à Claye-Souilly et Mitry-Mory.</p>
 <div class="cta-row">{tel_btn()}{devis_btn()}</div></div>
-<div class="zones-map">{art.zone_map(cls="map map-big", links=True, title="Carte des communes où nous intervenons")}</div>
+<div class="zones-map">{osm_map(art.zone_map(cls="map map-big", links=True, title="Carte des communes où nous intervenons"), cls="osm-big")}</div>
 </div></section>
 <section class="sec sec-tight"><div class="wrap zg-grid">{zones_groups(full=True)}</div></section>
 {form_section()}
 """
-    page("/zones", "Zones d'intervention : couvreur autour de Thorigny-sur-Marne",
+    page("/zones", "Les communes où nous intervenons, couvreur à Thorigny-sur-Marne",
          f"Les {len(CM.COMMUNES)} communes où Artisan Robin intervient autour de Thorigny-sur-Marne : Lagny, Pomponne, Dampmart, Chelles, Torcy, Bussy, Val d'Europe, Claye-Souilly.",
-         body, crumbs=[("Zones d'intervention", "/zones")], current="zones", priority="0.8", cls="p-zones")
+         body, crumbs=[("Les communes où nous intervenons", "/zones")], current="zones", priority="0.8", cls="p-zones")
 
 
 def build_tarifs():
@@ -1206,7 +1215,7 @@ def build_404():
 <ul class="link-list">
 <li><a href="/"><span>Accueil</span></a></li><li><a href="/couverture"><span>Nos travaux de couverture</span></a></li>
 <li><a href="/tarifs"><span>Tarifs</span></a></li><li><a href="/realisations"><span>Réalisations</span></a></li>
-<li><a href="/zones"><span>Zones d'intervention</span></a></li><li><a href="/contact"><span>Contact</span></a></li></ul>
+<li><a href="/zones"><span>Les communes où nous intervenons</span></a></li><li><a href="/contact"><span>Contact</span></a></li></ul>
 <div class="cta-row">{tel_btn()}</div></div></section>"""
     page("/404.html", "Page introuvable | Artisan Robin Couverture", "Cette page n'existe pas.", body, robots="noindex,follow", cls="p-404")
 
@@ -1233,6 +1242,17 @@ def copy_assets():
         fn = f"/assets/site.{h(data)[:10]}.{kind}"
         write(fn, data)
         ASSETS[kind] = fn
+    # Carte OpenStreetMap : Leaflet (npm leaflet 1.9.4) et contours des communes (site/data/carte.json)
+    for name, key in (("leaflet.js", "leaflet_js"), ("leaflet.css", "leaflet_css")):
+        data = open(os.path.join(SITE, "vendor", name), encoding="utf-8").read()
+        fn = f"/assets/leaflet.{h(data)[:10]}.{name.rsplit('.', 1)[1]}"
+        write(fn, data)
+        ASSETS[key] = fn
+    carte = ("window.AR_CARTE=" + open(os.path.join(SITE, "data", "carte.json"), encoding="utf-8").read().strip() + ";\n"
+             + open(os.path.join(SITE, "carte.js"), encoding="utf-8").read())
+    fn = f"/assets/carte.{h(carte)[:10]}.js"
+    write(fn, carte)
+    ASSETS["carte"] = fn
     write("/assets/logo.svg", LG.svg("stacked", "color"))
     write("/assets/logo-h.svg", LG.svg("horizontal", "color"))
     write("/assets/logo-mark.svg", LG.svg("mark", "color"))
@@ -1273,7 +1293,7 @@ def tech_files():
     red.append("/fr / 301")
     red.append("/fr/* /:splat 301")
     write("/_redirects", "\n".join(red) + "\n")
-    csp = ("default-src 'self'; script-src 'self' '" + EARLY_JS_HASH + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://couvreurautourdemoi.fr; "
+    csp = ("default-src 'self'; script-src 'self' '" + EARLY_JS_HASH + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://couvreurautourdemoi.fr https://tile.openstreetmap.org; "
            "font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'")
     write("/_headers", f"""/*
   X-Content-Type-Options: nosniff
