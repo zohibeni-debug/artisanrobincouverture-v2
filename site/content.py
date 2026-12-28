@@ -14,9 +14,6 @@ BUSINESS = {
     "phone": "06 66 55 35 62",
     "phone_e164": "+33666553562",
     "whatsapp": "33666553562",
-    # Ligne fixe affichée sur les camionnettes et les bâches de chantier
-    "phone2": "09 82 27 89 92",
-    "phone2_e164": "+33982278992",
     "email": "contact@artisanrobincouverture.fr",
     # Adresse administrative actuelle. À remplacer si l'entreprise a désormais une adresse à Thorigny-sur-Marne.
     "street": "22 avenue Augustin Pilardeau",

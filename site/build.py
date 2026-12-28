@@ -278,8 +278,7 @@ def org_schema():
         "telephone": B["phone_e164"],
         "email": B["email"],
         "priceRange": "€€",
-        "contactPoint": [{"@type": "ContactPoint", "telephone": B["phone_e164"], "contactType": "customer service", "availableLanguage": "fr"},
-                         {"@type": "ContactPoint", "telephone": B["phone2_e164"], "contactType": "customer service", "availableLanguage": "fr"}],
+        "contactPoint": [{"@type": "ContactPoint", "telephone": B["phone_e164"], "contactType": "customer service", "availableLanguage": "fr"}],
         "address": {"@type": "PostalAddress", "streetAddress": B["street"], "postalCode": B["postcode"],
                     "addressLocality": B["city"], "addressRegion": "Île-de-France", "addressCountry": "FR"},
         "geo": {"@type": "GeoCoordinates", "latitude": B["lat"], "longitude": B["lon"]},
@@ -403,7 +402,7 @@ def footer(cls=""):
       <a href="/" aria-label="Artisan Robin, accueil"><img class="ft-logo" src="/assets/logo-light.svg" width="200" height="132" alt="Artisan Robin, charpentier couvreur zingueur" loading="lazy"></a>
       <p>Charpentier, couvreur et zingueur à Thorigny-sur-Marne et dans un rayon de 15 km : réfection, réparation, zinguerie, isolation, charpente. Urgences 7 jours sur 7.</p>
       <address>
-        <p>{ICONS['tel']}<span><a href="tel:{B['phone_e164']}">{B['phone']}</a>, 7 j/7<br>Fixe : <a href="tel:{B['phone2_e164']}">{B['phone2']}</a></span></p>
+        <p>{ICONS['tel']}<span><a href="tel:{B['phone_e164']}">{B['phone']}</a>, 7 j/7</span></p>
         <p>{ICONS['mail']}<span><a href="mailto:{B['email']}">{B['email']}</a></span></p>
         <p>{ICONS['pin']}<span>{esc(B['name'])}<br>{esc(B['street'])}, {B['postcode']} {B['city']}</span></p>
       </address>
@@ -1069,7 +1068,6 @@ def build_contact():
 <p class="lead">Appelez-nous ou décrivez votre projet : on vous rappelle pour convenir d'une visite gratuite, et vous recevez un devis détaillé sous 24 heures. Une fuite ? Appelez directement, 7 jours sur 7.</p></div>
 <div class="contact-card">
 <p class="cc-l">Téléphone, 7 j/7</p><p class="cc-tel"><a href="tel:{B['phone_e164']}">{B['phone']}</a></p>
-<p class="cc-l">Fixe</p><p><a href="tel:{B['phone2_e164']}">{B['phone2']}</a></p>
 <p class="cc-l">Email</p><p><a href="mailto:{B['email']}">{B['email']}</a></p>
 <p class="cc-l">Secteur</p><p>Thorigny-sur-Marne et {len(ZONES)} communes autour</p>
 <p class="cc-l">Siège</p><p>{esc(B['name'])}<br>{esc(B['street'])}<br>{B['postcode']} {B['city']}</p>
@@ -1169,7 +1167,7 @@ def build_legal():
     ident.append(f"{esc(B['street'])}, {B['postcode']} {B['city']}")
     if A["siret"]:
         ident.append(f"SIRET : {esc(A['siret'])}")
-    ident.append(f"Téléphone : {B['phone']} ou {B['phone2']}, email : <a href=\"mailto:{B['email']}\">{B['email']}</a>")
+    ident.append(f"Téléphone : {B['phone']}, email : <a href=\"mailto:{B['email']}\">{B['email']}</a>")
     if A["dirigeant"]:
         ident.append(f"Directeur de la publication : {esc(A['dirigeant'])}")
     extra = ""
