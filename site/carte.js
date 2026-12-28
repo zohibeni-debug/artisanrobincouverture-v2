@@ -28,7 +28,7 @@
       if (moi) actif = { c: c, p: p };
       if (c.s === BASE) base = c;
     });
-    if (base) L.marker([base.c[1], base.c[0]], { interactive: false, icon: L.divIcon({ className: "osm-base", html: "<span>" + base.n + "</span>", iconSize: [16, 16] }) }).addTo(map);
+    if (base) L.marker([base.c[1], base.c[0]], { interactive: false, icon: L.divIcon({ className: "osm-base", html: mode === "grand" || on === BASE ? "<span>" + base.n + "</span>" : "", iconSize: [16, 16] }) }).addTo(map);
     if (actif && actif.c.s !== BASE) {
       actif.p.bringToFront();
       L.marker([actif.c.c[1], actif.c.c[0]], { interactive: false, icon: label("osm-on-lab", actif.c.n) }).addTo(map);
