@@ -2,10 +2,10 @@
 
 Site du charpentier-couvreur-zingueur Artisan Robin consacré à **Thorigny-sur-Marne (77400)** et aux communes autour, publié sur `couvreur-thorignysurmarne.fr`. Le site historique `artisanrobincouverture.fr` reste en place à part. Les pages sont en HTML complet, lisibles par Google sans JavaScript. Le site est hébergé sur Cloudflare : un Worker sert les fichiers statiques et traite le formulaire de devis.
 
-94 pages indexables, sans barre finale dans les adresses :
+93 pages indexables, sans barre finale dans les adresses :
 - l'accueil (couvreur à Thorigny-sur-Marne) ;
 - la page Couverture et les 13 pages prestations `/couverture/<prestation>` ;
-- la page Zones et 54 pages `/zone/couvreur-<commune>` (rayon d'environ 15 km) ;
+- la page Zones et 53 pages `/zone/couvreur-<commune>` (rayon d'environ 15 km) ;
 - Tarifs (avec estimateur), Réalisations (galerie filtrable), Avis clients, À propos, Contact ;
 - le blog et ses 18 articles `/blog/<article>`, réécrits pour 2026 ;
 - mentions légales et politique de confidentialité.
@@ -20,7 +20,7 @@ Les 178 anciennes pages de communes hors de la nouvelle zone sont redirigées (3
 | `src/worker.js` | Le formulaire de devis (`POST /api/devis`) |
 | `site/content.py` | Coordonnées, points à confirmer, prix, étapes, FAQ, avis, profils de secteurs, redirections |
 | `site/services.py` | Les 13 pages prestations |
-| `site/communes.py`, `site/data/communes_*.json` | Les 55 communes : données INSEE / Etalab, coordonnées, notes locales sourcées |
+| `site/communes.py`, `site/data/communes_*.json` | Les 54 communes : données INSEE / Etalab, coordonnées, notes locales sourcées |
 | `site/data/blog/*.json` | Les 18 articles |
 | `site/data/prix.json` | La grille de prix 2026, reprise partout |
 | `site/photos.py` | Prépare les photos déposées dans `site/photos-src/` |

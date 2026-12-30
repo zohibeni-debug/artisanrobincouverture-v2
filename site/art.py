@@ -25,7 +25,7 @@ def zone_map(current=None, links=True, cls="map", title="Carte des communes"):
         out.append(f'<text x="{cx + r * s * .7071 + 4:.0f}" y="{cy - r * s * .7071 - 4:.0f}" class="map-km">{lab}</text>')
     big = {"Thorigny-sur-Marne", "Lagny-sur-Marne", "Chelles", "Torcy", "Bussy-Saint-Georges", "Montévrain", "Chessy", "Serris",
            "Claye-Souilly", "Villeparisis", "Noisiel", "Vaires-sur-Marne", "Esbly", "Pomponne", "Dampmart", "Champs-sur-Marne",
-           "Noisy-le-Grand", "Mitry-Mory", "Lognes", "Saint-Thibault-des-Vignes", "Annet-sur-Marne", "Coupvray", "Magny-le-Hongre"}
+           "Noisy-le-Grand", "Lognes", "Saint-Thibault-des-Vignes", "Annet-sur-Marne", "Coupvray", "Magny-le-Hongre"}
     labels = []
     for c in sorted(CM.COMMUNES, key=lambda c: -c["dist"]):
         x, y = _xy(c["lat"], c["lon"], s, cx, cy)

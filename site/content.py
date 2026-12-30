@@ -27,7 +27,7 @@ BUSINESS = {
     "main_cp": "77400",
     "google_rating": "4,9",
     "google_rating_num": 4.9,
-    "google_count": 68,
+    "google_count": 79,
     "years": "15",
     "jobs": "500",
     "twitter": "https://x.com/artisanrobincouverture",
@@ -117,20 +117,27 @@ THORIGNY_HOME = [
     "En bas de la ville, les terrains des bords de Marne relèvent du plan de prévention des risques d'inondation de la vallée de la Marne, et d'anciennes carrières souterraines de gypse et de calcaire font l'objet d'un plan de prévention des mouvements de terrain. Avant un chantier, on vérifie ce que ces plans et le PLU imposent à votre adresse.",
 ]
 
-# Avis publiés sur l'ancien site (12 avis Google à 5 étoiles). Citations courtes, exactes.
+# Avis réels de la fiche Google, recopiés mot pour mot (fautes comprises) le 30/12/2026, tous à 5 étoiles.
+# (nom affiché sur Google, travaux cités dans l'avis, texte). Ne jamais ajouter un avis absent de la fiche.
 TESTIMONIALS = [
-    ("Jean-Pierre M.", "Claye-Souilly", "Urgence et bâchage", "novembre 2024", "Robin est intervenu en urgence après la tempête.", "Toit bâché le jour même, réparation définitive dans la semaine."),
-    ("Sylvie D.", "Aulnay-sous-Bois", "Réfection de toiture", "octobre 2024", "Devis clair, prix honnête, travail soigné.", "Réfection complète d'une toiture en ardoise, finie dans les délais."),
-    ("Marc et Isabelle T.", "Fontenay-sous-Bois", "Zinguerie et gouttières", "septembre 2024", "Excellent artisan pour la pose de nos gouttières", "Gouttières et zinguerie reprises : propre, ponctuel, attentif."),
-    ("Patrick L.", "Mitry-Mory", "Isolation de toiture", "août 2024", "Travaux d'isolation par l'extérieur réalisés avec soin.", "Équipe à l'heure, maison protégée, chantier nettoyé."),
-    ("Nathalie R.", "Tremblay-en-France", "Réparation de toiture", "juillet 2024", "Robin a diagnostiqué le problème en 10 minutes", "Fuite persistante réparée le lendemain, plus aucune infiltration depuis."),
-    ("François et Marie B.", "Villeparisis", "Pose de Velux", "juin 2024", "Travail soigné, étanchéité parfaite, finitions propres.", "Deux fenêtres de toit posées, quelques tuiles abîmées remplacées au passage."),
-    ("Christophe V.", "Créteil", "Démoussage et entretien", "mai 2024", "Résultat bluffant, la toiture est comme neuve.", "Démoussage complet et traitement hydrofuge."),
-    ("Amandine K.", "Le Blanc-Mesnil", "Réfection de toiture", "avril 2024", "Devis détaillé, respect du budget, travaux terminés en 3 jours", "Réfection d'une toiture en tuiles dans le délai annoncé."),
-    ("Bernard et Colette F.", "Claye-Souilly", "Charpente et couverture", "mars 2024", "Travail exemplaire, Robin nous a bien expliqué chaque étape.", "Charpente reprise en partie et couverture zinc posée."),
-    ("Stéphanie M.", "Aulnay-sous-Bois", "Gouttières et zinguerie", "février 2024", "Excellent rapport qualité/prix.", "Toutes les gouttières remplacées en zinc prépatiné."),
-    ("Thierry O.", "Mitry-Mory", "Urgence après tempête", "janvier 2024", "Robin a répondu immédiatement", "Appel un dimanche soir, bâche posée le lendemain matin."),
-    ("Isabelle et Gérard N.", "Fontenay-sous-Bois", "Isolation et Velux", "décembre 2023", "Notre maison est beaucoup plus confortable depuis.", "Isolation des combles et fenêtre de toit posées en un seul chantier."),
+    ("Stephane Barthelemy", "Réfection de toiture", "Mr Robin est qqn de tres agréable qui écoute le client et arrangeant .l équipe est vraiment au top serviable et polie.Les ouvriers répondent au questions et expliquent bien .la toiture a ete faite dans les temps .Je recommande cette société qui est performante et de confiance"),
+    ("Carine Sorlin", "Réfection de toiture", "Entreprise sérieuse.\nToiture entièrement refaite\nTrès rapide à intervenir et à travailler .\nNettoyage parfait après intervention.\nJe recommande ."),
+    ("Mario Balland", "Fuite de toiture", "Travail rapide et soigné !\nJ’ai fait appel à Artisan Robin pour une fuite au niveau de ma toiture. Intervention rapide et diagnostic clair. Je recommande les yeux fermés !"),
+    ("Jean-Luc C.", "Démoussage", "Démoussage, traitement anti mousse et hydrofuge\n+ remplacement des tuiles de faîtage.\nTravail sérieux, rapide et efficace. De très bon conseils.\nJe recommande sans hésitation"),
+    ("Kamel", "Fuite de toiture", "Suite à une fuite sur notre toit, l’intervention a été rapide, le travail soigné, le diagnostic exact et le devis conforme."),
+    ("Madeleine Brees", "Remplacement de toiture", "Travail impeccable pour le remplacement de ma toiture. Sérieux, pro et efficace. Je recommande vivement Artisan Robin Couverture !"),
+    ("Thierry JOSSE", "Nettoyage et hydrofuge", "Nettoyage du toit, remplacement de tuiles et protection du toit à l’aide d’un produit hydrofuge\nTravail soigné et nettoyage après travaux nickel"),
+    ("Emeline C", "Fuite de toiture", "Couverture Robin est intervenu à mon domicile pour des fuites sur ma toiture. Au delà du professionnalisme je tiens à souligner la gentilesse et l’écoute de M. Robin. Je recommande +++ sa société."),
+    ("José Cano", "Toiture et isolation", "Toiture et isolation. Très satisfait du travail effectué . Très bonne\néquipe.\nMr Robin très a l'écoute du Client. A recommander."),
+    ("kenny pierre", "Travaux de toiture", "Très satisfait du travail réalisé sur ma toiture. Artisan sérieux,rapide, professionnel et efficace. Travail propre et de qualité. Je recommande !"),
+    ("Isabelle Guilbault", "Couverture de garage", "Cet artisan a fait preuve de sérieux pour nos travaux  (couverture garage) dans un délai respecté. Je recommande ses services !"),
+    ("Sophia Kaouach", "Fuite de toiture", "Très bon travail !\nM. Robin est intervenue rapidement après une fuite sur mon toit. Travail soigné et propre, je recommande !"),
+    ("Prathap Chandrakumaran", "Nettoyage toiture et gouttières", "J’ai fait appel aux services de couverture Robin pour un nettoyage de toiture+ gouttières et application d’un produit hydrofuge.\nAprès vérification de l’état de la toiture,\nmonsieur Robin est de bons conseils et indique les travaux à prévoir sur la toiture.\nJe suis satisfait de ses services."),
+    ("Deroubaix mickaël", "Habillage de chiens assis", "Première expérience en couverture avec Mr ROBIN pour un habillage de chiens assis en alluminium.\nArtisans trouvé sur internet en fonction des avis et nous n’avons pas été déçu. Professionnel, à l’écoute et de bon conseil.\nAprès paiement il est repassé pour quelques finitions sans avoir eu besoin de lui courir après. N’hésitez pas à le contacter il n’y a aucun doute sur sa fiabilité."),
+    ("Jonathan Petit", "Maçonnerie de toiture", "Petit réparation de maçonnerie à faire sur le toit de mon garage. Mr Robin s’est rendu disponible très rapidement. Son intervention a été rapide et efficace. J’avais déjà fais appel à lui, il y a quelques temps pour un travail de nettoyage et traitement de toiture. Qui s’était déjà parfaitement déroulé."),
+    ("Lyas TT", "Entretien de toiture", "J'ai fait appel a Robin Couverture pour l'entretien de ma toiture, et la pose d'une bouche d'aération raccordé à ma VMC. M. Robin est intervenu rapidement et efficacement. Artisan à l'écoute et de bons conseils."),
+    ("daniele lengrand", "Rénovation de chiens assis", "Villeparisis .Renovation de chiens assis .Travail très propre .Très bon contact avec l'entrepreneur qui est à l'écoute de notre demande et  qui donne des reponses claires sur les travaux à effectuer .Les Rendez-vous sont respectés.Tout à fait satisfait de cette restauration ."),
+    ("Romain LOCHER", "Réparation de toiture", "Cet artisant m'a été recommandé par un ami, il a effectué quelques réparations sur ma toiture et je suis très satisfait du résultat. Mr Robin est très professionnel et très réactif. Je recommande les yeux fermés."),
 ]
 
 # Profils par secteur : bâti, toitures courantes, travaux typiques, exemple de budget.
@@ -175,7 +182,7 @@ GROUP_PROFILES = {
         "works": ["pose-toiture", "reparation-entretien", "faitage-refection-cheminee", "zinguerie-gouttieres", "isolation-toiture"],
         "example": (120, "refection_tuiles_meca", "un pavillon des années 1930 en tuiles mécaniques, couverture refaite et isolée"),
     },
-    "Plaine de France : Claye, Villeparisis, Mitry": {
+    "Plaine de France : Claye, Villeparisis": {
         "short": "Plaine de France",
         "habitat": [
             "Entre les vieux centres en pierre enduite et les zones d'activité, la plaine s'est couverte de lotissements des années 1960 à 2000, en tuiles mécaniques terre cuite ou béton. Le plateau est très exposé au vent d'ouest : rives, faîtages et tuiles de bord souffrent à chaque tempête.",
@@ -192,6 +199,8 @@ OLD_ZONES = """mitry-mory meaux villevaude claye-souilly villeparisis lagny-sur-
 
 # Redirections fixes (ancienne adresse -> nouvelle)
 REDIRECTS = [
+    # Mitry-Mory (siège) est traitée par le site historique
+    ("/zone/couvreur-mitry-mory", "https://artisanrobincouverture.fr/zone/couvreur-mitry-mory"),
     ("/couverture/demoussage-nettoyage", "/couverture/demoussage-nettoyage-toiture"),
     ("/zone", "/zones"),
     ("/zone/couvreur-marne-la-vallee", "/zone/couvreur-torcy"),

@@ -490,7 +490,7 @@
   "lon": 2.68566,
   "dist": 6.9,
   "bearing": 340,
-  "group": "Plaine de France : Claye, Villeparisis, Mitry"
+  "group": "Plaine de France : Claye, Villeparisis"
  },
  {
   "name": "Ferrières-en-Brie",
@@ -728,7 +728,7 @@
   "lon": 2.7,
   "dist": 9.0,
   "bearing": 352,
-  "group": "Plaine de France : Claye, Villeparisis, Mitry"
+  "group": "Plaine de France : Claye, Villeparisis"
  },
  {
   "name": "Courtry",
@@ -779,7 +779,7 @@
   "lon": 2.6735,
   "dist": 9.3,
   "bearing": 339,
-  "group": "Plaine de France : Claye, Villeparisis, Mitry"
+  "group": "Plaine de France : Claye, Villeparisis"
  },
  {
   "name": "Champs-sur-Marne",
@@ -830,7 +830,7 @@
   "lon": 2.61463,
   "dist": 9.7,
   "bearing": 309,
-  "group": "Plaine de France : Claye, Villeparisis, Mitry"
+  "group": "Plaine de France : Claye, Villeparisis"
  },
  {
   "name": "Saint-Germain-sur-Morin",
@@ -916,22 +916,5 @@
   "dist": 12.1,
   "bearing": 250,
   "group": "Marne-la-Vallée et Val d'Europe"
- },
- {
-  "name": "Mitry-Mory",
-  "slug": "mitry-mory",
-  "insee": "77294",
-  "cp": [
-   "77290"
-  ],
-  "dept": "77",
-  "dept_name": "Seine-et-Marne",
-  "pop": 20456,
-  "epci": "CA Roissy Pays de France",
-  "lat": 48.98333,
-  "lon": 2.61667,
-  "dist": 13.0,
-  "bearing": 325,
-  "group": "Plaine de France : Claye, Villeparisis, Mitry"
  }
 ]

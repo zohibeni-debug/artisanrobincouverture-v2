@@ -107,7 +107,7 @@ miss = []
 for u in OLD:
     if u in pages: continue
     if u in redirects:
-        if not exists(redirects[u]): errors.append(f"redirection vers une page absente : {u} -> {redirects[u]}")
+        if not redirects[u].startswith("https://") and not exists(redirects[u]): errors.append(f"redirection vers une page absente : {u} -> {redirects[u]}")
         continue
     miss.append(u)
 for u in miss: errors.append(f"ancienne adresse ni page ni redirection : {u}")

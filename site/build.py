@@ -596,11 +596,14 @@ def svc_cards(slugs=None, cls="cards", seed="c"):
     return f'<ul class="{cls}">{"".join(lis)}</ul>'
 
 
+def tm_card(name, work, text):
+    """Un avis Google, reproduit tel quel (retours à la ligne compris)."""
+    return (f'<li class="tm"><span class="stars" aria-hidden="true">{ICONS["star"] * 5}</span><blockquote><p>« {esc(text).replace(chr(10), "<br>")} »</p></blockquote>'
+            f'<p class="tm-who"><strong>{esc(name)}</strong><span>{esc(work)}</span><small>Avis Google</small></p></li>')
+
+
 def testimonials(n=12):
-    cards = "".join(
-        f'<li class="tm"><span class="stars" aria-hidden="true">{ICONS["star"] * 5}</span><blockquote><p>« {esc(q)} »</p></blockquote>'
-        f'<p class="tm-sum">{esc(s)}</p><p class="tm-who"><strong>{esc(n_)}</strong><span>{esc(city)} · {esc(sv)}</span><small>Avis Google, {esc(d)}</small></p></li>'
-        for n_, city, sv, d, q, s in C.TESTIMONIALS[:n])
+    cards = "".join(tm_card(*a) for a in C.TESTIMONIALS[:n])
     return f'<div class="tms" data-tms><ul class="tms-track">{cards}</ul><div class="tms-nav"><button type="button" class="tms-p" aria-label="Avis précédents">{ICONS["arrow"]}</button><button type="button" class="tms-n" aria-label="Avis suivants">{ICONS["arrow"]}</button></div></div>'
 
 
@@ -908,7 +911,7 @@ def prof_tags(group):
             "Villages de la Gondoire et de la Brie": ["tuiles", "charpente", "cheminee"],
             "Marne-la-Vallée et Val d'Europe": ["tuiles", "velux", "toit-plat"],
             "Chelles, Vaires et la Marne aval": ["tuiles", "echafaudage", "cheminee"],
-            "Plaine de France : Claye, Villeparisis, Mitry": ["tuiles", "urgence", "gouttiere"]}.get(group, ["tuiles"])
+            "Plaine de France : Claye, Villeparisis": ["tuiles", "urgence", "gouttiere"]}.get(group, ["tuiles"])
 
 
 def build_zones():
@@ -916,7 +919,7 @@ def build_zones():
 <section class="ph ph-plain"><div class="wrap ph-grid ph-zones">
 <div class="ph-txt"><p class="kicker">{STRIPES}Les communes où nous intervenons</p>
 <h1>Couvreur à Thorigny-sur-Marne et dans {len(ZONES)} communes autour</h1>
-<p class="lead">Notre secteur couvre un rayon d'environ 15 km autour de Thorigny-sur-Marne : la vallée de la Marne de Chelles à Esbly, Marne-la-Vallée et le Val d'Europe, les villages de la Gondoire et de la Brie, et la Plaine de France jusqu'à Claye-Souilly et Mitry-Mory.</p>
+<p class="lead">Notre secteur couvre un rayon d'environ 15 km autour de Thorigny-sur-Marne : la vallée de la Marne de Chelles à Esbly, Marne-la-Vallée et le Val d'Europe, les villages de la Gondoire et de la Brie, et la Plaine de France jusqu'à Claye-Souilly et Villeparisis.</p>
 <div class="cta-row">{tel_btn()}{devis_btn()}</div></div>
 <div class="zones-map">{osm_map(art.zone_map(cls="map map-big", links=True, title="Carte des communes où nous intervenons"), cls="osm-big")}</div>
 </div></section>
@@ -1017,15 +1020,15 @@ def build_temoignages():
 <section class="ph ph-plain"><div class="wrap narrow-l">
 <p class="kicker">{STRIPES}Avis clients</p>
 <h1>Avis clients : {B['google_rating']}/5 sur Google</h1>
-<p class="lead">{B['google_count']} clients ont donné leur avis sur Google. Voici des extraits de ceux que nous avons reçus après leurs chantiers : urgences, réfections, zinguerie, isolation, fenêtres de toit.</p>
+<p class="lead">{B['google_count']} clients ont donné leur avis sur Google. En voici une sélection, reproduits tels qu'ils les ont écrits : fuites, réfections, démoussage, isolation.</p>
 {rating('rating rating-big')}
 </div></section>
-<section class="sec sec-tight"><div class="wrap"><ul class="tm-grid">{''.join(f'<li class="tm"><span class="stars" aria-hidden="true">{ICONS["star"] * 5}</span><blockquote><p>« {esc(q)} »</p></blockquote><p class="tm-sum">{esc(s)}</p><p class="tm-who"><strong>{esc(n)}</strong><span>{esc(city)} · {esc(sv)}</span><small>Avis Google, {esc(d)}</small></p></li>' for n, city, sv, d, q, s in C.TESTIMONIALS)}</ul></div></section>
+<section class="sec sec-tight"><div class="wrap"><ul class="tm-grid">{"".join(tm_card(*a) for a in C.TESTIMONIALS)}</ul></div></section>
 {gallery([], 8, "avis-gal", "Leurs chantiers ressemblaient à ça", hid="avis-gal-t")}
 {form_section(title="À votre tour")}
 """
-    page("/temoignages", "Avis clients Artisan Robin : 4,9/5 sur Google (68 avis)",
-         "Avis de nos clients sur Google : urgences après tempête, réfections, gouttières, isolation, Velux. 4,9/5 sur 68 avis. Couvreur à Thorigny-sur-Marne.",
+    page("/temoignages", f"Avis clients Artisan Robin : {B['google_rating']}/5 sur Google ({B['google_count']} avis)",
+         f"Avis de nos clients sur Google : fuites, réfections, démoussage, isolation. {B['google_rating']}/5 sur {B['google_count']} avis. Couvreur à Thorigny-sur-Marne.",
          body, crumbs=[("Avis clients", "/temoignages")], current="temoignages", priority="0.6", cls="p-avis")
 
 

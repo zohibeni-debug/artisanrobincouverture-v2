@@ -3,7 +3,7 @@
   var D = window.AR_CARTE;
   if (!window.L || !D) return;
   var RED = "#d10f18", INK = "#1c1c1c", BASE = "thorigny-sur-marne";
-  var REPERES = ["Chelles", "Noisy-le-Grand", "Bussy-Saint-Georges", "Villeparisis", "Mitry-Mory", "Claye-Souilly", "Serris", "Esbly"];
+  var REPERES = ["Chelles", "Noisy-le-Grand", "Bussy-Saint-Georges", "Villeparisis", "Claye-Souilly", "Serris", "Esbly"];
   function ll(r) { return r.map(function (p) { return [p[1], p[0]]; }); }
   function polys(g) { return g.map(function (p) { return p.map(ll); }); }
   function url(s) { return s === BASE ? "/" : "/zone/couvreur-" + s; }
